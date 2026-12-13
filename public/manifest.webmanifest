@@ -1,0 +1,16 @@
+{
+  "name": "FUNORA – Play More. Think Faster. Have Fun.",
+  "short_name": "FUNORA",
+  "description": "Global interactive entertainment platform with 15 free browser mini-games.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F7FC",
+  "theme_color": "#7657F6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

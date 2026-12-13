@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FUNORA – Play More. Think Faster. Have Fun.</title>
+    <meta
+      name="description"
+      content="Play 15 free browser mini-games on FUNORA. Challenge your brain with puzzles, word games, arcade classics, and daily challenges on mobile or desktop."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FUNORA" />
+    <meta property="og:title" content="FUNORA – Play More. Think Faster. Have Fun." />
+    <meta
+      property="og:description"
+      content="Play 15 free browser mini-games on FUNORA. Challenge your brain with puzzles, word games, arcade classics, and daily challenges on mobile or desktop."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FUNORA – Play More. Think Faster. Have Fun." />
+    <meta
+      name="twitter:description"
+      content="Play 15 free browser mini-games on FUNORA. Challenge your brain with puzzles, word games, arcade classics, and daily challenges on mobile or desktop."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#7657F6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('funora_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
