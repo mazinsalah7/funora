@@ -5,8 +5,14 @@ export const SITE_CONFIG = {
   defaultDescription:
     'Play 15 free browser mini-games on FUNORA. Challenge your brain with puzzles, word games, arcade classics, and daily challenges on mobile or desktop.',
   // Configurable canonical base URL for SEO & social sharing
-  siteUrl: typeof window !== 'undefined' ? window.location.origin : 'https://funora.pages.dev',
+  siteUrl:
+    typeof window !== 'undefined'
+      ? window.location.origin
+      : 'https://funora.mazinsalah070.workers.dev',
   contactEmail: 'hello@funora.example',
-  heroImage: '/src/assets/images/funora_hero_games_1797173500314.jpg',
-  dailyImage: '/src/assets/images/funora_daily_challenge_1797173500207.jpg',
+  heroImage: '/images/hero-800.webp',
+  heroSrcSet:
+    '/images/hero-480.webp 480w, /images/hero-800.webp 800w, /images/hero-1200.webp 1200w',
+  dailyImage: '/images/daily-800.webp',
+  dailySrcSet: '/images/daily-480.webp 480w, /images/daily-800.webp 800w',
 } as const;

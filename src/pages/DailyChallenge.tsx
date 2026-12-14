@@ -89,6 +89,12 @@ export function DailyChallenge() {
               {!imgErr ? (
                 <img
                   src={SITE_CONFIG.dailyImage}
+                  srcSet={SITE_CONFIG.dailySrcSet}
+                  sizes="(max-width: 767px) calc(100vw - 2rem), 360px"
+                  width={800}
+                  height={597}
+                  loading="lazy"
+                  decoding="async"
                   alt="FUNORA Daily Challenge geometric trophy"
                   referrerPolicy="no-referrer"
                   onError={() => setImgErr(true)}

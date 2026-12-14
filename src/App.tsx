@@ -1,40 +1,67 @@
+import {Suspense, lazy} from 'react';
 import {Footer} from './components/Footer';
 import {Header} from './components/Header';
 import {PlayerStatsProvider} from './hooks/usePlayerStats';
 import {RouterProvider, useRouter} from './hooks/useRouter';
 import {ThemeProvider} from './hooks/useTheme';
-import {About} from './pages/About';
-import {AllGames} from './pages/AllGames';
-import {Categories} from './pages/Categories';
-import {Contact} from './pages/Contact';
-import {DailyChallenge} from './pages/DailyChallenge';
-import {GamePage} from './pages/GamePage';
 import {Home} from './pages/Home';
-import {Leaderboard} from './pages/Leaderboard';
-import {NotFound} from './pages/NotFound';
-import {Privacy} from './pages/Privacy';
-import {Terms} from './pages/Terms';
+
+const AllGames = lazy(() => import('./pages/AllGames').then((m) => ({default: m.AllGames})));
+const Categories = lazy(() =>
+  import('./pages/Categories').then((m) => ({default: m.Categories}))
+);
+const DailyChallenge = lazy(() =>
+  import('./pages/DailyChallenge').then((m) => ({default: m.DailyChallenge}))
+);
+const GamePage = lazy(() => import('./pages/GamePage').then((m) => ({default: m.GamePage})));
+const Leaderboard = lazy(() =>
+  import('./pages/Leaderboard').then((m) => ({default: m.Leaderboard}))
+);
+const About = lazy(() => import('./pages/About').then((m) => ({default: m.About})));
+const Contact = lazy(() => import('./pages/Contact').then((m) => ({default: m.Contact})));
+const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({default: m.Privacy})));
+const Terms = lazy(() => import('./pages/Terms').then((m) => ({default: m.Terms})));
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({default: m.NotFound})));
+
+function RouteFallback() {
+  return (
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 text-center text-sm font-medium text-slate-600 dark:text-slate-300">
+      Loading page...
+    </div>
+  );
+}
 
 function AppRoutes() {
   const {pathname} = useRouter();
   const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
   if (cleanPath === '/') return <Home />;
-  if (cleanPath === '/games') return <AllGames />;
-  if (cleanPath === '/categories') return <Categories />;
-  if (cleanPath === '/daily-challenge') return <DailyChallenge />;
-  if (cleanPath === '/leaderboard') return <Leaderboard />;
-  if (cleanPath === '/about') return <About />;
-  if (cleanPath === '/contact') return <Contact />;
-  if (cleanPath === '/privacy') return <Privacy />;
-  if (cleanPath === '/terms') return <Terms />;
 
-  if (cleanPath.startsWith('/games/')) {
-    const slug = cleanPath.slice('/games/'.length);
-    return <GamePage slug={slug} />;
-  }
-
-  return <NotFound />;
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      {cleanPath === '/games' ? (
+        <AllGames />
+      ) : cleanPath === '/categories' ? (
+        <Categories />
+      ) : cleanPath === '/daily-challenge' ? (
+        <DailyChallenge />
+      ) : cleanPath === '/leaderboard' ? (
+        <Leaderboard />
+      ) : cleanPath === '/about' ? (
+        <About />
+      ) : cleanPath === '/contact' ? (
+        <Contact />
+      ) : cleanPath === '/privacy' ? (
+        <Privacy />
+      ) : cleanPath === '/terms' ? (
+        <Terms />
+      ) : cleanPath.startsWith('/games/') ? (
+        <GamePage slug={cleanPath.slice('/games/'.length)} />
+      ) : (
+        <NotFound />
+      )}
+    </Suspense>
+  );
 }
 
 export default function App() {

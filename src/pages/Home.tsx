@@ -46,7 +46,7 @@ export function Home() {
       {/* Hero Section */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         <div className="lg:col-span-6 flex flex-col justify-center">
-          <p className="text-sm font-semibold text-[#7657F6] dark:text-[#A18CFF] mb-3">
+          <p className="text-sm font-semibold text-[#6242E8] dark:text-[#A18CFF] mb-3">
             FUNORA · {SITE_CONFIG.tagline}
           </p>
           <h1
@@ -64,7 +64,7 @@ export function Home() {
               to={`/games/${featuredGames[0].slug}`}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7657F6] hover:bg-[#6444E8] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors whitespace-nowrap"
             >
-              <Play className="w-4 h-4 fill-current" />
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
               <span>Play Now</span>
             </Link>
 
@@ -76,7 +76,7 @@ export function Home() {
             </a>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             <span>15 Instant Browser Games</span>
             <span aria-hidden="true">·</span>
             <span>No Sign-Up Required</span>
@@ -90,6 +90,12 @@ export function Home() {
             {!heroImgErr ? (
               <img
                 src={SITE_CONFIG.heroImage}
+                srcSet={SITE_CONFIG.heroSrcSet}
+                sizes="(max-width: 1023px) calc(100vw - 2rem), 560px"
+                width={1200}
+                height={896}
+                fetchPriority="high"
+                decoding="async"
                 alt="Tactile tabletop puzzle blocks, polyhedral dice, dominoes, and strategy board pieces representing FUNORA mini-games"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgErr(true)}
@@ -128,7 +134,7 @@ export function Home() {
           </div>
           <Link
             to="/games"
-            className="text-sm font-semibold text-[#7657F6] dark:text-[#A18CFF] hover:underline whitespace-nowrap"
+            className="text-sm font-semibold text-[#6242E8] dark:text-[#A18CFF] hover:underline whitespace-nowrap"
           >
             View all 15 games →
           </Link>
@@ -152,8 +158,8 @@ export function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0E9378] dark:text-[#20C9A6] mb-2">
-                <Calendar className="w-4 h-4" />
+              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0B7A63] dark:text-[#20C9A6] mb-2">
+                <Calendar className="w-4 h-4" aria-hidden="true" />
                 <span>Daily Challenge · {daily.formattedDate}</span>
               </div>
 
@@ -164,7 +170,7 @@ export function Home() {
                 Today’s Game: {daily.game.name}
               </h2>
 
-              <p className="mt-2 text-base font-semibold text-[#7657F6] dark:text-[#A18CFF]">
+              <p className="mt-2 text-base font-semibold text-[#6242E8] dark:text-[#A18CFF]">
                 Goal: {daily.goalLabel}
               </p>
 
@@ -176,14 +182,14 @@ export function Home() {
             <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-4 text-sm font-mono-nums">
                 <div>
-                  <span className="text-slate-500 dark:text-slate-400">Personal Best: </span>
+                  <span className="text-slate-600 dark:text-slate-300">Personal Best: </span>
                   <strong className="text-[#202033] dark:text-white">
                     {gameBest} {daily.game.scoreUnit}
                   </strong>
                 </div>
                 {dailyBest > 0 && (
-                  <span className="inline-flex items-center gap-1.5 text-[#0E9378] dark:text-[#20C9A6] font-semibold">
-                    <CheckCircle2 className="w-4 h-4" />
+                  <span className="inline-flex items-center gap-1.5 text-[#0B7A63] dark:text-[#20C9A6] font-semibold">
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                     Completed Today ({dailyBest} {daily.game.scoreUnit})
                   </span>
                 )}
@@ -213,8 +219,13 @@ export function Home() {
               {!dailyImgErr ? (
                 <img
                   src={SITE_CONFIG.dailyImage}
-                  alt="Sculpted geometric puzzle trophy for FUNORA Daily Challenge"
+                  srcSet={SITE_CONFIG.dailySrcSet}
+                  sizes="(max-width: 1023px) calc(100vw - 2rem), 460px"
+                  width={800}
+                  height={597}
                   loading="lazy"
+                  decoding="async"
+                  alt="Sculpted geometric puzzle trophy for FUNORA Daily Challenge"
                   referrerPolicy="no-referrer"
                   onError={() => setDailyImgErr(true)}
                   className="w-full h-full object-cover"
