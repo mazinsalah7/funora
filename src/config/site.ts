@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
   brandName: 'FUNORA',
   tagline: 'Play More. Think Faster. Have Fun.',
-  defaultTitle: 'FUNORA – Play More. Think Faster. Have Fun.',
+  defaultTitle: 'FUNORA Games - Play 15 Free Online Mini Games | Play More, Think Faster',
   defaultDescription:
-    'Play 15 free browser mini-games on FUNORA. Challenge your brain with puzzles, word games, arcade classics, and daily challenges on mobile or desktop.',
+    'Play 15 free online games and mini games at FUNORA Games. Enjoy instant FUNORA play with 2048, Memory Match, Reaction Time, Snake, and Word Guess.',
   // Configurable canonical base URL for SEO & social sharing
   siteUrl:
     typeof window !== 'undefined'

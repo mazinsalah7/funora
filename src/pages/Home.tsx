@@ -32,12 +32,11 @@ export function Home() {
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'FUNORA',
-      applicationCategory: 'GameApplication',
-      operatingSystem: 'All',
+      '@type': 'WebSite',
+      name: 'FUNORA Games',
+      alternateName: 'FUNORA',
+      url: `${SITE_CONFIG.siteUrl}/`,
       description: SITE_CONFIG.defaultDescription,
-      offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
     },
   });
 
@@ -53,7 +52,7 @@ export function Home() {
             className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#202033] dark:text-white leading-[1.1]"
             style={{textWrap: 'balance'}}
           >
-            Your Next Favorite Game Starts Here!
+            FUNORA Games - Free Online Mini Games
           </h1>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
             Play free online games, challenge your brain, beat your best scores, and share the fun with friends.
@@ -264,6 +263,13 @@ export function Home() {
           onlyFeatured={onlyFeatured}
           onFeaturedToggle={setOnlyFeatured}
         />
+      </section>
+
+      {/* Bottom SEO Summary */}
+      <section aria-label="About FUNORA Games" className="mt-12 pt-8 border-t border-slate-200/80 dark:border-slate-800">
+        <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300 max-w-4xl">
+          FUNORA Games is a free browser games site featuring 15 instant-play mini games built for fast sessions on mobile phones, tablets, and desktops. Whether you want to challenge your logic in 2048 and Minesweeper, test your recall in Memory Match and Simon Says, check your reflexes in Reaction Time and Color Match, or relax with Snake, Word Guess, and Connect Four, every game loads directly in your browser with local personal-best tracking and no sign-up required.
+        </p>
       </section>
     </div>
   );
